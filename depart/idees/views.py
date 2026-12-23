@@ -3,6 +3,10 @@ from django.shortcuts import render
 from idees.models import Idee
 from django.db.models import Count
 from django.shortcuts import get_object_or_404
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.shortcuts import redirect
 
 
 def liste(request):
@@ -14,4 +18,18 @@ def detail(request, idee_id):
     idee = get_object_or_404(Idee.objects.select_related("auteur").annotate(nb_votes=Count("votes")), id=idee_id)
     return render(request, "idees/detail.html", {"idee": idee})
     
+@login_required
+def proposer(request):
+    if request.method == "POST":
+        titre= request.POST.get("titre").strip()
+        description= request.POST.get("description").strip()
+        auteur=request.user
 
+        if len(titre) < 5:
+            return render(request, "idees/formulaire.html", {"erreur": "Le titre doit faire au moins 5 caractères."})
+    
+        new_idee = Idee.objects.create(titre=titre,description=description,auteur=auteur)
+        messages.success(request, "L'idée a été créée avec succès.")
+        return redirect("idees:detail", idee_id=new_idee.pk)
+        
+    return render(request, "idees/formulaire.html")

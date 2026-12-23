@@ -8,7 +8,7 @@ Une ligne par partie (A à E) : qui l'a écrite, qui l'a relue. L'oral s'appuie 
 
 Partie A realisé en binome Anthony et Estéban et relue ensemble 
 Partie B realisé en binome Anthony et Estéban et relue ensemble 
-Partie C 
+Partie C realisé en binome Anthony et Estéban et relue ensemble
 Partie D
 Partie E
 
