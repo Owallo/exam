@@ -7,7 +7,7 @@ Noms : Estéban ALLIER, Anthony RICHER
 Une ligne par partie (A à E) : qui l'a écrite, qui l'a relue. L'oral s'appuie sur cette répartition, mais chacun doit pouvoir expliquer tout le projet.
 
 Partie A realisé en binome Anthony et Estéban et relue ensemble 
-Partie B 
+Partie B realisé en binome Anthony et Estéban et relue ensemble 
 Partie C 
 Partie D
 Partie E

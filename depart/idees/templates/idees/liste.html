@@ -1,0 +1,10 @@
+{% for idee in idees %}
+<div class="idee">
+    <h2><a href="{% url 'idees:detail' idee.id %}">{{ idee.titre }}</a></h2>
+    <p>{{ idee.description }}</p>
+    <p>Auteur: {{ idee.auteur }}</p>
+    <p>Statut: {{ idee.statut }}</p>
+    <p>Creee le: {{ idee.creee_le }}</p>
+    <p>Votes: {{ idee.nb_votes }}{% if idee.nb_votes == 1 %} vote{% else %} votes{% endif %}</p>
+</div>
+{% endfor %}
