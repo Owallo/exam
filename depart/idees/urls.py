@@ -7,5 +7,5 @@ app_name = "idees"
 urlpatterns = [
     path("", views.liste, name="liste"),
     path("idees/<int:idee_id>/", views.detail, name="detail"),
-    
+    path("idees/nouvelle/", views.proposer, name="proposer"),
 ]
