@@ -7,7 +7,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.shortcuts import redirect
-
+from django.core.exceptions import PermissionDenied
 
 def liste(request):
     idee = Idee.objects.exclude(statut=Idee.Statut.ECARTEE).select_related("auteur").annotate(nb_votes=Count("votes")).order_by("-nb_votes", "-creee_le")
@@ -33,3 +33,11 @@ def proposer(request):
         return redirect("idees:detail", idee_id=new_idee.pk)
         
     return render(request, "idees/formulaire.html")
+
+@login_required
+def voter(request, idee_id):
+    if request.method =="POST":
+        idee = get_object_or_404(Idee.objects.select_related("auteur"), id=idee_id)
+        if idee.auteur == request.user:
+            raise PermissionDenied("Vous ne pouvez pas voter pour votre propre idée.")
+        if request.user.
