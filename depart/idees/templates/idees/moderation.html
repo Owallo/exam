@@ -6,8 +6,11 @@
     <p>Statut: {{ idee.statut }}</p>
     <p>Creee le: {{ idee.creee_le }}</p>
     <p>Votes: {{ idee.nb_votes }}{% if idee.nb_votes == 1 %} vote{% else %} votes{% endif %}</p>
-    <button type="submit" name="statut" value="retenue">Retenir</button>
-    <button type="submit" name="statut" value="ecartee">Écarter</button>
+    <form method="post" action="{% url 'idees:statut' idee.id %}">
+        {% csrf_token %}
+        <button type="submit" name="statut" value="retenue">Retenir</button>
+        <button type="submit" name="statut" value="ecartee">Écarter</button>
+    </form>
     {% if erreur %}
         <p style="color: red;">{{ erreur }}</p>
     {% endif %}
